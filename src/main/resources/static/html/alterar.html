@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Atualizar Produto</title>
+</head>
+<body>
+    <h1>Atualizar Produto</h1>
+    <form onsubmit="atualizarProduto(event)">
+        ID: <input type="number" id="id"><br>
+        Nome: <input type="text" id="nome"><br>
+        Descrição: <input type="text" id="descricao"><br>
+        Preço: <input type="number" id="preco" step="0.01"><br>
+        Quantidade: <input type="number" id="quantidade"><br>
+        <button type="submit">Atualizar</button>
+    </form>
+    <p id="mensagem"></p>
+
+    <script>
+        function atualizarProduto(event) {
+            event.preventDefault();
+            const id = document.getElementById('id').value;
+            const produto = {
+                nome: document.getElementById('nome').value,
+                descricao: document.getElementById('descricao').value,
+                preco: parseFloat(document.getElementById('preco').value),
+                quantidadeEstoque: parseInt(document.getElementById('quantidade').value)
+            };
+
+            fetch(`/api/produtos/atualizar/${id}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(produto)
+            })
+            .then(res => res.text())
+            .then(msg => document.getElementById('mensagem').textContent = msg);
+        }
+    </script>
+</body>
+</html>

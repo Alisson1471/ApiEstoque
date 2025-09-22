@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Produto</title>
+</head>
+<body>
+    <h1>Excluir Produto</h1>
+    <form onsubmit="excluirProduto(event)">
+        ID do Produto: <input type="number" id="id"><br>
+        <button type="submit">Excluir</button>
+    </form>
+    <p id="mensagem"></p>
+
+    <script>
+        function excluirProduto(event) {
+            event.preventDefault();
+            const id = document.getElementById('id').value;
+
+            fetch(`/api/produtos/excluir/${id}`, {
+                method: 'DELETE'
+            })
+            .then(res => res.text())
+            .then(msg => document.getElementById('mensagem').textContent = msg);
+        }
+    </script>
+</body>
+</html>
